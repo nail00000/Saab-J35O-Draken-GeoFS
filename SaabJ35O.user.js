@@ -2,10 +2,9 @@
 // ==UserScript==
 // @name         Saab J35Ö Draken - GeoFS 3.9
 // @namespace    SaabJ35O
-// @version      0.1.0
-// @description  Austrian Saab J35Ö Draken for GeoFS
-// @match        https://www.geo-fs.com/*
-// @match        https://geo-fs.com/*
+// @version      0.2.1
+// @description  Austrian Saab J35Ö Draken
+// @match        https://3.geo-fs.com/geofs.php*
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
@@ -13,27 +12,18 @@
 (function () {
     'use strict';
 
-    const DRAKEN = {
-        name: "Saab J35Ö Draken",
-        manufacturer: "Saab",
-        country: "Austria",
-        version: "0.1.0"
-    };
+    console.info("🇦🇹 SAAB J35Ö DRAKEN: SCRIPT GESTARTET!");
 
-    console.log(
-        "🇦🇹 " + DRAKEN.name + " Userscript geladen!"
-    );
-
-    function initialize() {
-        if (!window.geofs) {
-            setTimeout(initialize, 1000);
+    function checkGeoFS() {
+        if (typeof window.geofs === "undefined") {
+            console.info("Draken: Warte auf GeoFS...");
             return;
         }
 
-        console.log("GeoFS erkannt!");
-        console.log("Draken-Projekt initialisiert:", DRAKEN);
+        console.info("Draken: GeoFS erfolgreich erkannt!");
+        console.info("Draken: Bereit für die Integration.");
     }
 
-    initialize();
+    checkGeoFS();
 
 })();
